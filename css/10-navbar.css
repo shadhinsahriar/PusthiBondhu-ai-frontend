@@ -1,0 +1,18 @@
+#appRoot #capsuleNavInner:not(.island-compact){background:linear-gradient(#fffdf6,#fffdf6) padding-box!important;backdrop-filter:none!important;border:1px solid #0e31242b!important}
+#capsuleNavInner .nav-full-part button:not(.is-active){color:#14291f!important;font-weight:700}
+#floatChatScroll :has(>button[onclick*="openFoodModal"]){display:flex!important;flex-direction:column;gap:8px}
+#floatChatScroll button[onclick*="openFoodModal"]{flex-direction:row!important;align-items:center!important;gap:12px!important;padding:10px 14px!important;border-radius:16px!important}
+#floatChatScroll button[onclick*="openFoodModal"]>:first-child{display:none!important}
+#floatChatScroll button[onclick*="openFoodModal"]::before{content:"🍽";flex:none;width:38px;height:38px;display:grid;place-content:center;border-radius:12px;background:#8ac95a33;transition:rotate .3s,scale .3s}
+#floatChatScroll button[onclick*="openFoodModal"]::after{content:"›";margin-left:auto;font-size:22px;font-weight:800;color:#ee9400;transition:translate .25s}
+#floatChatScroll button[onclick*="openFoodModal"]:hover::before{rotate:-10deg;scale:1.12}
+#floatChatScroll button[onclick*="openFoodModal"]:hover::after{translate:5px 0}
+#floatChatScroll button[onclick*="openFoodModal"]>:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0!important}
+.pl details{border-bottom:1px solid var(--ln);padding:12px 0}
+.pl summary{font-weight:800;cursor:pointer}
+.pw-dots{display:flex;gap:8px;margin:14px 0}
+.pw-dots i{flex:1;height:8px;border-radius:9px;background:#8884}
+.pw-dots i.on{background:#8ac95a}
+.pw-dots i.now{background:#ee9400;animation:plPulse 1.8s infinite}
+.pw-chip.on{background:#0e3124;color:#ffe39a}
+.pw-chip{padding:10px 16px;font-size:13px}

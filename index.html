@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3124">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pushtibondhu">
+<link rel="icon" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.svg">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<title>Pushtibondhu AI — Personalized Nutrition &amp; Health Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="js/01-tailwind-config.js"></script>
+<link rel="stylesheet" href="css/01-base.css">
+</head>
+<body class="min-h-screen antialiased">
+<div id="liveBg" aria-hidden="true"><i></i><i></i><i></i><s></s><s></s><s></s><em style="left:4%;top:62%;width:130px;height:130px;animation-delay:-0s"></em><em style="left:82%;top:14%;width:170px;height:170px;animation-delay:-3s"></em><em style="left:70%;top:72%;width:90px;height:90px;animation-delay:-6s"></em><em style="left:20%;top:10%;width:70px;height:70px;animation-delay:-2s"></em><em style="left:46%;top:44%;width:54px;height:54px;animation-delay:-5s"></em><svg class="wave w1" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100 C200 40 400 40 600 100 S1000 160 1200 100 S1600 40 1800 100 S2200 160 2400 100 V200 H0Z"/></svg><svg class="wave w2" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 120 C200 180 400 180 600 120 S1000 60 1200 120 S1600 180 1800 120 S2200 60 2400 120 V200 H0Z"/></svg><u style="left:0%;width:8px;height:8px;animation-duration:14s;animation-delay:-0.0s"></u><u style="left:37%;width:13px;height:13px;animation-duration:17s;animation-delay:-2.3s"></u><u style="left:74%;width:18px;height:18px;animation-duration:20s;animation-delay:-4.6s"></u><u style="left:11%;width:23px;height:23px;animation-duration:23s;animation-delay:-6.9s"></u><u style="left:48%;width:10px;height:10px;animation-duration:26s;animation-delay:-9.2s"></u><u style="left:85%;width:15px;height:15px;animation-duration:16s;animation-delay:-11.5s"></u><u style="left:22%;width:20px;height:20px;animation-duration:19s;animation-delay:-13.8s"></u><u style="left:59%;width:25px;height:25px;animation-duration:22s;animation-delay:-16.1s"></u><u style="left:96%;width:12px;height:12px;animation-duration:25s;animation-delay:-18.4s"></u><u style="left:33%;width:17px;height:17px;animation-duration:15s;animation-delay:-20.7s"></u><u style="left:70%;width:22px;height:22px;animation-duration:18s;animation-delay:-23.0s"></u><u style="left:7%;width:9px;height:9px;animation-duration:21s;animation-delay:-25.3s"></u><u style="left:44%;width:14px;height:14px;animation-duration:24s;animation-delay:-27.6s"></u><u style="left:81%;width:19px;height:19px;animation-duration:14s;animation-delay:-29.9s"></u></div>
+<div id="appRoot"></div>
+<div id="foodModal" class="hidden fixed inset-0 z-[80] bg-[#F6ECCF]  overflow-y-auto" onclick="if(event.target===this)closeFoodModal()">
+  <div id="foodModalBody" class="max-w-[1360px] mx-auto px-4 sm:px-8 pb-12"></div>
+</div>
+<div id="addMealModal" class="hidden fixed inset-0 z-[130] flex items-center justify-center p-3 sm:p-6 bg-slate-950/55 backdrop-blur-sm" onclick="if(event.target===this) closeAddMealModal()">
+  <div id="addMealModalBody" class="w-full max-w-xl max-h-[86vh] flex flex-col rounded-3xl bg-white  border border-slate-200/80  shadow-float modal-in overflow-hidden"></div>
+</div>
+<div id="lifestyleModal" class="hidden fixed inset-0 z-[130] flex items-center justify-center p-3 sm:p-6 bg-slate-950/55 backdrop-blur-sm" onclick="if(event.target===this) closeLifestyleModal()">
+  <div id="lifestyleModalBody" class="w-full max-w-md rounded-3xl bg-white  border border-slate-200/80  shadow-float modal-in p-6"></div>
+</div>
+<div id="toast" class="hidden fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-[140] px-4 py-2.5 rounded-2xl bg-navy-900  text-white text-xs font-semibold shadow-float flex items-center gap-2 modal-in"></div>
+<script src="js/02-food-data.js"></script>
+<script src="js/03-catalogs.js"></script>
+<script src="js/04-suitability.js"></script>
+<script src="js/05-state.js"></script>
+<script src="js/06-services.js"></script>
+<script src="js/07-helpers-charts.js"></script>
+<script src="js/08-router.js"></script>
+<script src="js/09-login.js"></script>
+<script src="js/10-onboarding.js"></script>
+<script src="js/11-app-shell.js"></script>
+<script src="js/12-modals.js"></script>
+<link rel="stylesheet" href="css/02-intake-bar.css">
+<script src="js/13-intake.js"></script>
+<link rel="stylesheet" href="css/03-cards.css">
+<script src="js/14-calendar.js"></script>
+<link rel="stylesheet" href="css/04-live-background.css">
+<canvas id="pbBgC" aria-hidden="true"></canvas>
+<script src="js/15-background-canvas.js"></script>
+<link rel="stylesheet" href="css/05-contrast.css">
+<script src="js/16-bowl-widget.js"></script>
+<link rel="stylesheet" href="css/06-bowl-widget.css">
+<script src="js/17-animations.js"></script>
+<link rel="stylesheet" href="css/07-ai-panel.css">
+<link rel="stylesheet" href="css/08-food-detail.css">
+<link rel="stylesheet" href="css/09-pages.css">
+<script src="js/18-auth-pages.js"></script>
+<link rel="stylesheet" href="css/10-navbar.css">
+<script src="js/19-profile-fixes.js"></script>
+<link rel="stylesheet" href="css/11-landing.css">
+<script src="js/20-landing.js"></script>
+<link rel="stylesheet" href="css/12-capsule-nav.css">
+<script src="js/21-backend.js"></script>
+<link rel="stylesheet" href="css/13-mobile.css">
+<script src="js/22-mobile-nav.js"></script>
+</body>
+</html>

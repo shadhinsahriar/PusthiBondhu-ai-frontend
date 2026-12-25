@@ -1,0 +1,20 @@
+#liveBg{display:none!important}
+#pbBgC{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#ytIntakeBox{position:relative;overflow:hidden}
+#ytIntakeBox button{transition:translate .2s,scale .2s,box-shadow .2s}
+#ytIntakeBox button:hover{translate:0 -3px;scale:1.07;box-shadow:0 8px 16px -8px #ee9400}
+#ytIntakeBox .intake-slider{filter:drop-shadow(0 0 6px #ee9400aa)}
+#ytIntakeBox>div{animation:pbUp .6s cubic-bezier(.2,1.2,.4,1) backwards}
+#ytIntakeBox>div:nth-of-type(2){animation-delay:.12s}
+#ytIntakeBox>div:nth-of-type(3){animation-delay:.24s}
+#ytIntakeBox>div:nth-of-type(4){animation-delay:.36s}
+@keyframes pbUp{from{opacity:0;translate:0 22px}}
+#pbBowl{width:130px;height:130px;margin:0 auto;border-radius:50%;border:5px solid #0e3124;position:relative;overflow:hidden;background:#fff8}
+#pbBowl i{position:absolute;left:-50%;width:200%;height:200%;top:var(--y);border-radius:43%;background:#8ac95a;transition:top .7s cubic-bezier(.3,1.5,.5,1);animation:pbSpin 5s linear infinite}
+#pbBowl i+i{background:#ee940088;border-radius:40%;animation-duration:7s}
+@keyframes pbSpin{to{rotate:360deg}}
+#pbBowl b{position:absolute;inset:0;display:grid;place-content:center;color:#0e3124;font-size:20px;text-shadow:0 0 8px #fff,0 0 8px #fff}
+.pbf{position:absolute;pointer-events:none;font-weight:900;color:#ee9400;z-index:5;animation:pbFly .9s ease-out forwards}
+@keyframes pbFly{to{translate:var(--x) -80px;opacity:0;scale:1.5}}
+@media(prefers-reduced-motion:reduce){#pbBowl i, .pbf{animation:none!important}
+.pbf{display:none}}

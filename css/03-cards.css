@@ -1,0 +1,24 @@
+#appRoot main [class*="rounded-[28px]"][class~="bg-white"], #appRoot main .card, #foodModal .card{background-color:rgba(255,255,255,.62)!important;backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7);border:1px solid #ffffffb0!important}
+#liveBg{filter:saturate(1.45)}
+.pb-on{animation:pbPulse 1.8s ease-out infinite!important}
+.pb-chip{transition:translate .2s,scale .2s,box-shadow .2s}
+.pb-chip:hover{translate:0 -3px;scale:1.04;box-shadow:0 8px 18px -8px #ee9400aa}
+.pb-wrap{flex-wrap:wrap!important;overflow:visible!important;min-width:0}
+#appRoot main input[type=search]:focus, #appRoot main input[placeholder^="Search"]:focus{animation:pbPulse 1.6s ease-out infinite}
+#pixabayStatsBar div[style*="width"]{position:relative;overflow:hidden;filter:saturate(1.5)}
+#pixabayStatsBar div[style*="width"]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fffc,transparent);animation:pbShine 1.8s linear infinite}
+@keyframes pbShine{from{translate:-100% 0}to{translate:100% 0}}
+.yt-add, #foodModal .coral-hero{animation:pbPulse 2s ease-out infinite}
+.pbr{width:104px;height:104px;flex:none;rotate:-90deg}
+.pbr circle{fill:none;stroke-width:9}
+.pbr .v{stroke-linecap:round;stroke-dasharray:100;animation:pbDraw 1.1s ease-out}
+@keyframes pbDraw{from{stroke-dasharray:0 100}}
+.pbd{flex:1;border-radius:14px;padding:6px 0;text-align:center;font-size:11px}
+.pbd:hover{background:#ffe39a66}
+.pbd i{display:flex;align-items:flex-end;height:44px;width:10px;margin:4px auto;border-radius:9px;background:#8882;overflow:hidden}
+.pbd em{width:100%;border-radius:9px;background:linear-gradient(#ee9400,#ffe39a,#8ac95a);animation:pbRise .9s ease-out}
+@keyframes pbRise{from{height:0}}
+.pbd.sel{background:#0e3124;color:#ffe39a}
+.pbv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:11px}
+.pbv div div{width:62px;height:62px;margin:0 auto 4px;border-radius:50%;display:grid;place-content:center;font-weight:800;background:radial-gradient(#fffd 56%,transparent 58%),conic-gradient(var(--c) calc(var(--p)*1%),#8883 0)}
+@media(prefers-reduced-motion:reduce){*, *::after{animation:none!important}}

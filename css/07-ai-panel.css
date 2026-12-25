@@ -1,0 +1,13 @@
+:is(#aiPagePanel,#floatingAiPanel) aside{order:2;border-right:0!important;border-left:1px solid #0e31241f!important;background:#f6eccf80!important}
+:is(#aiPagePanel,#floatingAiPanel) aside.absolute{left:auto!important;right:0}
+:is(#aiPagePanel,#floatingAiPanel) [class*="bg-navy-900"], :is(#aiPagePanel,#floatingAiPanel) aside button.w-full{background:#0e3124!important;color:#ffe39a!important}
+:is(#aiPagePanel,#floatingAiPanel) thead{background:#0e3124!important;color:#ffe39a!important}
+:is(#aiPagePanel,#floatingAiPanel) thead th{color:#ffe39a!important}
+:is(#aiPagePanel,#floatingAiPanel) tbody tr:nth-child(even){background:#8ac95a1f}
+:is(#aiPagePanel,#floatingAiPanel) [class*="bg-slate-100"]{background:#0e312414!important}
+#floatChatScroll [class*="bg-rose-"][class*="h-full"], #floatChatScroll .h-full[class*="bg-"]{background:linear-gradient(90deg,#8ac95a,#ee9400)!important}
+#floatChatScroll [class*="text-slate-"]{color:#2f463b}
+#floatChatScroll button[onclick*="openFoodModal"]{display:flex;flex-direction:column;align-items:stretch;padding:0!important;gap:0;overflow:hidden;border-radius:20px;border:1px solid #0e31241f;background:#fff;text-align:left;transition:translate .25s,box-shadow .25s}
+#floatChatScroll button[onclick*="openFoodModal"]:hover{translate:0 -4px;box-shadow:0 16px 28px -18px #0e3124}
+#floatChatScroll button[onclick*="openFoodModal"]>:first-child{width:100%!important;height:130px!important;border-radius:0!important}
+#floatChatScroll button[onclick*="openFoodModal"]>:last-child{padding:10px 12px}

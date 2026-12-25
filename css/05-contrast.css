@@ -1,0 +1,11 @@
+html #appRoot main [class~="bg-white"] :is([class*="text-[#6E7A82]"],[class*="text-[#8B979F]"],[class*="text-[#A9B4BC]"],.text-stone-400,.text-stone-500), html #foodModal :is([class*="text-[#6E7A82]"],.text-stone-400,.text-stone-500){color:#3f5249!important}
+html #intakeKcalLive{color:#2f6b23!important}
+#pbBowl, #ytIntakeBox .grid.grid-cols-3{display:none!important}
+#pbW{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.pbn{border-radius:20px;padding:14px;background:#ffffffd9;border:2px solid var(--c);color:#0e3124;box-shadow:0 14px 22px -16px #0e3124;animation:pbFloat 3.2s ease-in-out infinite}
+.pbn b{display:block;font-size:24px}
+.pbn span{font-size:12px;font-weight:700}
+.pbn i{display:block;height:7px;border-radius:9px;background:#0e312418;overflow:hidden;margin:7px 0 4px}
+.pbn em{display:block;height:100%;background:var(--c);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pbFloat{50%{translate:0 -7px}}
+@media(prefers-reduced-motion:reduce){.pbn{animation:none!important}}
